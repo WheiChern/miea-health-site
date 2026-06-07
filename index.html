@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MIEA Health — Healthcare AI Consultancy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --accent:        #be808e;   /* main accent — WEB cc9999 / HEXA be808e */
+    --accent-light:  #f5ecee;   /* tinted background */
+    --accent-mid:    #d4a0aa;   /* hover / mid tint */
+    --charcoal:      #45444d;   /* body text / dark surfaces */
+    --text-muted:    #7a7984;
+    --border:        #e8dcde;
+    --white:         #ffffff;
+    --radius:        16px;
+    --radius-sm:     10px;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Nunito', -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    background: var(--white);
+    color: var(--charcoal);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(255,255,255,0.94);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 24px;
+    height: 68px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+  }
+  .logo {
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 0;
+    line-height: 1;
+  }
+  .logo-miea {
+    font-family: 'Nunito', sans-serif;
+    font-weight: 900;
+    font-size: 22px;
+    color: var(--accent);
+    letter-spacing: 0.5px;
+  }
+  .logo-icon {
+    width: 22px;
+    height: 22px;
+    margin: 0 4px;
+    display: block;
+    flex-shrink: 0;
+  }
+  .logo-health {
+    font-family: 'Nunito', sans-serif;
+    font-weight: 700;
+    font-size: 22px;
+    color: var(--charcoal);
+    letter-spacing: 0;
+  }
+
+  .nav-right { display: flex; align-items: center; gap: 8px; }
+  .nav-link {
+    padding: 8px 14px;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--text-muted);
+    text-decoration: none;
+    border-radius: var(--radius-sm);
+    transition: background .12s, color .12s;
+  }
+  .nav-link:hover { background: var(--accent-light); color: var(--accent); }
+  .nav-btn {
+    padding: 9px 22px;
+    font-size: 14px;
+    font-weight: 800;
+    border-radius: var(--radius-sm);
+    text-decoration: none;
+    background: var(--accent);
+    color: var(--white);
+    transition: background .12s;
+  }
+  .nav-btn:hover { background: var(--accent-mid); }
+
+  /* ── SHARED ── */
+  .wrap { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
+
+  .eyebrow {
+    display: inline-block;
+    padding: 5px 16px;
+    border-radius: 100px;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    background: var(--accent-light);
+    color: var(--accent);
+    margin-bottom: 18px;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 13px 28px;
+    border-radius: var(--radius-sm);
+    font-size: 15px;
+    font-weight: 800;
+    text-decoration: none;
+    transition: background .12s, transform .1s;
+  }
+  .btn:hover { transform: translateY(-1px); }
+  .btn.primary { background: var(--accent); color: var(--white); }
+  .btn.primary:hover { background: var(--accent-mid); }
+  .btn.outline {
+    background: var(--white);
+    color: var(--accent);
+    border: 2px solid var(--accent);
+  }
+  .btn.outline:hover { background: var(--accent-light); }
+  .btn.white { background: var(--white); color: var(--accent); }
+  .btn.white:hover { background: var(--accent-light); }
+  .btn.ghost {
+    background: rgba(255,255,255,0.15);
+    color: var(--white);
+    border: 1.5px solid rgba(255,255,255,0.4);
+  }
+  .btn.ghost:hover { background: rgba(255,255,255,0.25); }
+
+  /* ── HERO ── */
+  .hero {
+    padding: 104px 0 88px;
+    text-align: center;
+    background: var(--white);
+  }
+  .hero-award {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--accent-light);
+    border: 1.5px solid var(--border);
+    color: var(--accent);
+    padding: 7px 18px;
+    border-radius: 100px;
+    font-size: 13px;
+    font-weight: 800;
+    margin-bottom: 36px;
+    text-decoration: none;
+    transition: background .12s;
+  }
+  .hero-award:hover { background: #eddee1; }
+
+  .hero h1 {
+    font-size: clamp(36px, 5.5vw, 58px);
+    font-weight: 900;
+    letter-spacing: -1.5px;
+    line-height: 1.08;
+    color: var(--charcoal);
+    max-width: 800px;
+    margin: 0 auto 22px;
+  }
+  .hero h1 span { color: var(--accent); }
+
+  .hero-sub {
+    font-size: 18px;
+    color: var(--text-muted);
+    max-width: 500px;
+    margin: 0 auto 44px;
+    line-height: 1.7;
+    font-weight: 600;
+  }
+  .hero-ctas {
+    display: flex;
+    gap: 14px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-bottom: 68px;
+  }
+
+  .hero-stats {
+    display: flex;
+    justify-content: center;
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    max-width: 600px;
+    margin: 0 auto;
+    background: var(--white);
+    box-shadow: 0 2px 20px rgba(190,128,142,0.10);
+  }
+  .hero-stat {
+    padding: 26px 32px;
+    flex: 1;
+    border-right: 1.5px solid var(--border);
+    min-width: 130px;
+  }
+  .hero-stat:last-child { border-right: none; }
+  .hero-stat .num {
+    font-size: 34px;
+    font-weight: 900;
+    color: var(--accent);
+    line-height: 1;
+    margin-bottom: 6px;
+    letter-spacing: -1px;
+  }
+  .hero-stat .label {
+    font-size: 12px;
+    color: var(--text-muted);
+    line-height: 1.4;
+    font-weight: 700;
+  }
+
+  /* ── CLIENTS ── */
+  .clients {
+    padding: 44px 0;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+  .clients-label {
+    text-align: center;
+    font-size: 11px;
+    color: var(--accent);
+    font-weight: 800;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 22px;
+  }
+  .clients-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 40px;
+    flex-wrap: wrap;
+  }
+  .client-chip {
+    font-size: 15px;
+    font-weight: 800;
+    color: var(--accent-mid);
+    letter-spacing: -0.2px;
+  }
+
+  /* ── SECTION ── */
+  .section { padding: 88px 0; }
+  .section-center { text-align: center; margin-bottom: 56px; }
+  .section-center h2 {
+    font-size: clamp(26px, 4vw, 40px);
+    font-weight: 900;
+    letter-spacing: -0.5px;
+    line-height: 1.15;
+    color: var(--charcoal);
+    margin-bottom: 14px;
+  }
+  .section-center p {
+    font-size: 17px;
+    color: var(--text-muted);
+    max-width: 500px;
+    margin: 0 auto;
+    line-height: 1.65;
+    font-weight: 600;
+  }
+
+  /* ── HOW WE HELP ── */
+  .help-bg { background: var(--accent-light); }
+  .help-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+  @media (max-width: 720px) { .help-grid { grid-template-columns: 1fr; } }
+
+  .help-card {
+    background: var(--white);
+    border-radius: var(--radius);
+    padding: 40px 30px;
+    border: 1.5px solid var(--border);
+    transition: box-shadow .2s, transform .2s;
+  }
+  .help-card:hover {
+    box-shadow: 0 10px 32px rgba(190,128,142,0.15);
+    transform: translateY(-3px);
+  }
+  .help-num {
+    font-size: 13px;
+    font-weight: 900;
+    color: var(--accent);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+    display: block;
+  }
+  .help-card h3 {
+    font-size: 21px;
+    font-weight: 900;
+    margin-bottom: 14px;
+    color: var(--charcoal);
+    line-height: 1.2;
+  }
+  .help-card p {
+    font-size: 14px;
+    color: var(--text-muted);
+    line-height: 1.75;
+    font-weight: 600;
+  }
+
+  /* ── AWARDS ── */
+  .award-card {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    background: var(--white);
+    border: 2px solid var(--accent);
+    border-radius: var(--radius);
+    padding: 28px 36px;
+    text-decoration: none;
+    transition: box-shadow .2s, transform .2s;
+    max-width: 600px;
+    margin: 0 auto;
+  }
+  .award-card:hover {
+    box-shadow: 0 10px 32px rgba(190,128,142,0.18);
+    transform: translateY(-2px);
+  }
+  .award-badge {
+    width: 56px; height: 56px;
+    background: var(--accent-light);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 26px;
+    flex-shrink: 0;
+  }
+  .award-text h4 {
+    font-size: 17px;
+    font-weight: 900;
+    color: var(--charcoal);
+    margin-bottom: 5px;
+  }
+  .award-text p {
+    font-size: 13px;
+    color: var(--text-muted);
+    line-height: 1.5;
+    font-weight: 600;
+  }
+  .award-arrow { margin-left: auto; font-size: 20px; color: var(--accent); flex-shrink: 0; font-weight: 900; }
+
+  /* ── WHY MIEA ── */
+  .why-bg { background: var(--charcoal); }
+  .why-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 64px;
+    align-items: center;
+  }
+  @media (max-width: 800px) { .why-grid { grid-template-columns: 1fr; gap: 40px; } }
+
+  .why-copy .eyebrow { background: rgba(190,128,142,0.2); color: var(--accent-mid); }
+  .why-copy h2 {
+    font-size: clamp(24px, 3.5vw, 36px);
+    font-weight: 900;
+    letter-spacing: -0.3px;
+    line-height: 1.2;
+    color: var(--white);
+    margin-bottom: 20px;
+  }
+  .why-copy p {
+    font-size: 15px;
+    color: rgba(255,255,255,0.6);
+    line-height: 1.8;
+    margin-bottom: 16px;
+    font-weight: 600;
+  }
+
+  .why-points { display: flex; flex-direction: column; gap: 12px; }
+  .why-point {
+    background: rgba(255,255,255,0.05);
+    border-radius: var(--radius-sm);
+    padding: 20px 24px;
+    border-left: 3px solid var(--accent);
+  }
+  .why-point h4 {
+    font-size: 15px;
+    font-weight: 900;
+    color: var(--accent-mid);
+    margin-bottom: 4px;
+  }
+  .why-point p { font-size: 13px; color: rgba(255,255,255,0.5); line-height: 1.55; font-weight: 600; }
+
+  /* ── CTA ── */
+  .cta-section { padding: 80px 0; }
+  .cta-box {
+    background: var(--accent);
+    border-radius: 20px;
+    padding: 72px 48px;
+    text-align: center;
+    box-shadow: 0 16px 48px rgba(190,128,142,0.3);
+  }
+  @media (max-width: 600px) { .cta-box { padding: 48px 28px; } }
+  .cta-box h2 {
+    font-size: clamp(26px, 4vw, 40px);
+    font-weight: 900;
+    color: var(--white);
+    margin-bottom: 14px;
+    letter-spacing: -0.3px;
+  }
+  .cta-box p {
+    font-size: 17px;
+    color: rgba(255,255,255,0.82);
+    margin-bottom: 40px;
+    max-width: 460px;
+    margin-left: auto; margin-right: auto;
+    line-height: 1.6;
+    font-weight: 600;
+  }
+  .cta-btns { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--charcoal);
+    padding: 56px 0 32px;
+  }
+  .footer-inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 40px;
+    flex-wrap: wrap;
+    margin-bottom: 40px;
+  }
+  .footer-logo {
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 0;
+    margin-bottom: 12px;
+    line-height: 1;
+  }
+  .footer-logo .logo-miea { color: var(--accent-mid); }
+  .footer-logo .logo-health { color: rgba(255,255,255,0.75); }
+  .footer-brand p { font-size: 14px; color: rgba(255,255,255,0.45); max-width: 240px; line-height: 1.6; font-weight: 600; }
+  .footer-links h4 {
+    font-size: 11px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    color: var(--accent-mid);
+    margin-bottom: 16px;
+  }
+  .footer-links ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+  .footer-links ul a { font-size: 14px; color: rgba(255,255,255,0.55); text-decoration: none; font-weight: 600; }
+  .footer-links ul a:hover { color: var(--accent-mid); }
+  .footer-bottom {
+    border-top: 1px solid rgba(255,255,255,0.08);
+    padding-top: 24px;
+    font-size: 13px;
+    color: rgba(255,255,255,0.3);
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    font-weight: 600;
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <a class="logo" href="#">
+      <span class="logo-miea">MIEA</span>
+      <svg class="logo-icon" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M46.4151 36.7852V36.7816C46.4151 36.7816 46.399 36.769 46.39 36.7618C46.354 36.7311 46.3199 36.6968 46.2821 36.6661L46.2713 36.6787C45.7592 36.3341 45.1465 36.1267 44.4852 36.1267H44.0647V28.4189H44.3288C46.106 28.4062 47.5508 26.9394 47.5418 25.155L47.5113 19.7963C47.5059 18.8401 47.08 17.9849 46.4151 17.3949L46.4187 17.3913C46.4097 17.3841 46.399 17.3786 46.39 17.3714C46.354 17.3408 46.3199 17.3065 46.2821 17.2758L46.2713 17.2884C45.7592 16.9438 45.1465 16.7363 44.4852 16.7363H41.8724H39.371C37.5938 16.7363 36.1401 18.1978 36.1419 19.9822V24.1157L25.1768 36.1898L22.9414 36.1591V47.7803L25.5326 47.8164C27.3098 47.8417 28.7833 46.4019 28.8085 44.6175L28.8444 41.9941L28.8785 39.4826C28.8839 39.0874 28.8139 38.7085 28.6881 38.3549L37.9317 28.1771C38.3252 28.3485 38.76 28.4441 39.2147 28.4405L40.0161 28.4369V36.123H39.3692C37.592 36.123 36.1383 37.5845 36.1401 39.3689L36.1437 44.7275C36.1437 45.7091 36.5893 46.5877 37.2811 47.1831V47.1867C37.2811 47.1867 37.2937 47.1976 37.3027 47.203C37.3225 47.2192 37.3405 47.239 37.3602 47.2553L37.3674 47.2481C37.8939 47.6162 38.53 47.8345 39.2165 47.8309L41.8293 47.8164L44.3306 47.802C46.1078 47.7912 47.5526 46.3225 47.5436 44.5381L47.5131 39.1795C47.5077 38.2232 47.0818 37.368 46.4169 36.778L46.4151 36.7852Z" fill="#BE808E"/><path d="M20.4986 36.1345L11.4671 24.3239L11.3988 19.9341C11.37 18.1497 9.89477 16.7135 8.11757 16.7406L5.61617 16.7803L3.00338 16.8236C2.31694 16.8344 1.68621 17.0672 1.16869 17.4461L1.16149 17.4389C1.14173 17.4551 1.12379 17.4749 1.10582 17.4912C1.09863 17.4966 1.08962 17.502 1.08244 17.5074V17.511C0.404982 18.1209 -0.0191043 19.0104 0.000662333 19.9919L0.112095 25.3505C0.149831 27.1349 1.6341 28.5639 3.40949 28.526L3.74195 28.5188V36.2067L3.2262 36.2157C2.53976 36.2266 1.90903 36.4593 1.39151 36.8382L1.38431 36.831C1.36455 36.8472 1.34661 36.8671 1.32864 36.8833C1.32145 36.8887 1.31245 36.8941 1.30526 36.8996V36.9032C0.627804 37.513 0.203717 38.4025 0.223484 39.384L0.334917 44.7427C0.372653 46.5271 1.85692 47.956 3.63232 47.9181L6.13372 47.8658L8.74651 47.8099C9.40599 47.7955 10.0151 47.5771 10.5201 47.2199L10.5309 47.2325C10.5686 47.2019 10.6009 47.1676 10.6351 47.1351C10.6441 47.1279 10.6531 47.1225 10.6621 47.1152L10.6585 47.1116C11.309 46.5072 11.7187 45.6412 11.7025 44.6867L11.618 39.3281C11.5893 37.5437 10.114 36.1075 8.33679 36.1345L7.78871 36.1436V28.4358L8.52189 28.4195C8.82198 28.4123 9.10946 28.3618 9.38439 28.2788L17.203 38.5035C17.1275 38.7688 17.0826 39.0484 17.079 39.3371L17.0449 41.9605L17.0107 44.4648C16.9856 46.2492 18.4195 47.7287 20.1967 47.7539L22.9425 47.7918V36.1706L20.5004 36.1382L20.4986 36.1345Z" fill="#F1949A"/><path d="M53.7264 27.9372C54.2673 28.3468 54.9376 28.5921 55.6617 28.5921H58.2745H60.7687C62.5459 28.5921 63.9997 27.1325 63.9997 25.3481V19.9895C63.9997 19.1703 63.6906 18.4216 63.1874 17.8496L53.7246 27.9408L53.7264 27.9372Z" fill="#F1949A"/><path d="M60.7672 16.7399H58.1544H55.653C53.8758 16.7399 52.422 18.2014 52.4238 19.9858L52.4274 25.3444C52.4274 26.3999 52.9396 27.3381 53.7248 27.9317L63.1877 17.8405C62.5947 17.1658 61.7303 16.7363 60.769 16.7363L60.7672 16.7399Z" fill="#BE808E"/><path d="M37.2713 11.2009C37.8122 11.6104 38.4825 11.8558 39.2067 11.8558H41.8194H44.3136C46.0908 11.8558 47.5445 10.3962 47.5445 8.61176V3.25314C47.5445 2.434 47.2355 1.68523 46.7323 1.11328L37.2695 11.2045L37.2713 11.2009Z" fill="#BE808E"/><path d="M44.3159 0.00361203H41.7032H39.2018C37.4246 0.00361203 35.9709 1.46506 35.9727 3.24947L35.9762 8.60811C35.9762 9.6636 36.4884 10.6018 37.2737 11.1954L46.7364 1.1042C46.1434 0.429412 45.2791 0 44.3177 0L44.3159 0.00361203Z" fill="#F1949A"/><path d="M18.5233 11.2009C19.0642 11.6104 19.7344 11.8558 20.4586 11.8558H23.0714H25.5656C27.3428 11.8558 28.7965 10.3962 28.7965 8.61176V3.25314C28.7965 2.434 28.4874 1.68523 27.9843 1.11328L18.5215 11.2045L18.5233 11.2009Z" fill="#E29C8F"/><path d="M25.5679 0.00361203H22.9551H20.4537C18.6766 0.00361203 17.2228 1.46506 17.2246 3.24947L17.2282 8.60811C17.2282 9.6636 17.7403 10.6018 18.5256 11.1954L27.9884 1.1042C27.3954 0.429412 26.5311 0 25.5697 0L25.5679 0.00361203Z" fill="#FFB09D"/><path d="M18.5233 27.9372C19.0642 28.3468 19.7344 28.5921 20.4586 28.5921H23.0714H25.5656C27.3428 28.5921 28.7965 27.1325 28.7965 25.3481V19.9895C28.7965 19.1703 28.4874 18.4216 27.9843 17.8496L18.5215 27.9408L18.5233 27.9372Z" fill="#E29C8F"/><path d="M25.5679 16.7399H22.9551H20.4537C18.6766 16.7399 17.2228 18.2014 17.2246 19.9858L17.2282 25.3444C17.2282 26.3999 17.7403 27.3381 18.5256 27.9317L27.9884 17.8405C27.3954 17.1658 26.5311 16.7363 25.5697 16.7363L25.5679 16.7399Z" fill="#FFB09D"/><path d="M18.5233 63.3434C19.0642 63.753 19.7344 63.9984 20.4586 63.9984H23.0714H25.5656C27.3428 63.9984 28.7965 62.5387 28.7965 60.7543V55.3957C28.7965 54.5766 28.4874 53.8278 27.9843 53.2559L18.5215 63.347L18.5233 63.3434Z" fill="#E29C8F"/><path d="M25.5679 52.1462H22.9551H20.4537C18.6766 52.1462 17.2228 53.6076 17.2246 55.392L17.2282 60.7507C17.2282 61.8062 17.7403 62.7444 18.5256 63.338L27.9884 53.2468C27.3954 52.572 26.5311 52.1426 25.5697 52.1426L25.5679 52.1462Z" fill="#FFB09D"/><path d="M53.5038 47.0056C54.0446 47.4151 54.7149 47.6605 55.4391 47.6605H58.0519H60.5461C62.3233 47.6605 63.777 46.2009 63.777 44.4165V39.0578C63.777 38.2387 63.4679 37.4899 62.9648 36.918L53.502 47.0092L53.5038 47.0056Z" fill="#F1949A"/><path d="M60.5445 35.8083H57.9317H55.4303C53.6531 35.8083 52.1994 37.2697 52.2012 39.0541L52.2048 44.4128C52.2048 45.4683 52.7169 46.4065 53.5022 47.0001L62.965 36.9089C62.372 36.2341 61.5076 35.8047 60.5463 35.8047L60.5445 35.8083Z" fill="#BE808E"/><path d="M37.2713 63.3434C37.8122 63.753 38.4825 63.9984 39.2067 63.9984H41.8194H44.3136C46.0908 63.9984 47.5445 62.5387 47.5445 60.7543V55.3957C47.5445 54.5766 47.2355 53.8278 46.7323 53.2559L37.2695 63.347L37.2713 63.3434Z" fill="#BE808E"/><path d="M44.3159 52.1462H41.7032H39.2018C37.4246 52.1462 35.9709 53.6076 35.9727 55.392L35.9762 60.7507C35.9762 61.8062 36.4884 62.7444 37.2737 63.338L46.7364 53.2468C46.1434 52.572 45.2791 52.1426 44.3177 52.1426L44.3159 52.1462Z" fill="#F1949A"/></svg>
+      <span class="logo-health">Health</span>
+    </a>
+    <div class="nav-right">
+      <a class="nav-link" href="#how-we-help">How we help</a>
+      <a class="nav-link" href="#why-miea">About</a>
+      <a class="nav-btn" href="#contact">Get in touch</a>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="wrap">
+    <a class="hero-award" href="https://apacinsider.digital/winners/miea-health/" target="_blank" rel="noopener">
+      🏆 Award-winning healthcare AI — APAC Insider Digital
+    </a>
+    <h1>We implement <span>AI systems</span> for healthcare that deliver results</h1>
+    <p class="hero-sub">MIEA has 4 years of hands-on AI implementation across the full spectrum of healthcare.</p>
+    <div class="hero-ctas">
+      <a class="btn primary" href="#contact">Talk to our team →</a>
+      <a class="btn outline" href="#how-we-help">How we help</a>
+    </div>
+    <div class="hero-stats">
+      <div class="hero-stat">
+        <div class="num">4+</div>
+        <div class="label">Years in healthcare AI</div>
+      </div>
+      <div class="hero-stat">
+        <div class="num">3</div>
+        <div class="label">Client tiers served</div>
+      </div>
+      <div class="hero-stat">
+        <div class="num">3</div>
+        <div class="label">Engagement models</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CLIENTS -->
+<div class="clients">
+  <div class="wrap">
+    <p class="clients-label">Clients we've worked with</p>
+    <div class="clients-row">
+      <span class="client-chip">AstraZeneca</span>
+      <span class="client-chip">Osler Health</span>
+      <span class="client-chip">AsiaMedic</span>
+      <span class="client-chip">Tetsuyu Healthcare</span>
+      <span class="client-chip">Park Orthopaedics</span>
+      <span class="client-chip">Dr Plus Aesthetic</span>
+    </div>
+  </div>
+</div>
+
+<!-- HOW WE HELP -->
+<section class="section help-bg" id="how-we-help">
+  <div class="wrap">
+    <div class="section-center">
+      <span class="eyebrow">How we help</span>
+      <h2>Three ways we work with healthcare organisations</h2>
+      <p>Whether you need guidance, hands-on implementation, or a fully built solution — we shape the engagement around what you actually need.</p>
+    </div>
+    <div class="help-grid">
+      <div class="help-card">
+        <span class="help-num">01</span>
+        <h3>Change Management</h3>
+        <p>Introducing AI into healthcare organisations requires more than good technology. We guide teams through the people, process, and culture side of technology implementation — so adoption sticks and value is realised.</p>
+      </div>
+      <div class="help-card">
+        <span class="help-num">02</span>
+        <h3>Consultancy & Advisory</h3>
+        <p>Not sure which systems to buy, build, or integrate? We provide independent expert guidance on AI strategy, vendor selection, architecture decisions, and compliance — without an agenda tied to any platform.</p>
+      </div>
+      <div class="help-card">
+        <span class="help-num">03</span>
+        <h3>Custom Build</h3>
+        <p>When off-the-shelf won't do, we design and build bespoke AI solutions tailored to your specific clinical workflows, systems, and requirements — from proof of concept through to production.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- AWARDS -->
+<section class="section" id="awards">
+  <div class="wrap">
+    <div class="section-center">
+      <span class="eyebrow">Recognition</span>
+      <h2>Award-winning work</h2>
+      <p>Our products have been recognised for innovation and quality in digital health across Asia-Pacific.</p>
+    </div>
+    <a class="award-card" href="https://apacinsider.digital/winners/miea-health/" target="_blank" rel="noopener">
+      <div class="award-badge">🏆</div>
+      <div class="award-text">
+        <h4>APAC Insider Digital Awards</h4>
+        <p>Recognised as award winners for healthcare AI innovation by APAC Insider Digital. Click to view our full profile.</p>
+      </div>
+      <span class="award-arrow">→</span>
+    </a>
+  </div>
+</section>
+
+<!-- WHY MIEA -->
+<div class="why-bg" id="why-miea">
+  <div class="wrap">
+    <section class="section">
+      <div class="why-grid">
+        <div class="why-copy">
+          <span class="eyebrow">Why MIEA</span>
+          <h2>Healthcare AI experience you can't get from a generalist firm</h2>
+          <p>Four years implementing AI across pharma, multi-chain clinic groups, and solo operators has taught us what works — and what doesn't — in real clinical environments.</p>
+          <p>We bring that experience to every engagement, so you avoid the common failure modes and get to outcomes faster.</p>
+        </div>
+        <div class="why-points">
+          <div class="why-point">
+            <h4>Across all tiers of healthcare</h4>
+            <p>From AstraZeneca to independent clinics — we understand how AI needs to be shaped differently for each context.</p>
+          </div>
+          <div class="why-point">
+            <h4>Built and operated real products</h4>
+            <p>We've built and run AI products used in live clinical settings across multiple markets — not just slide decks.</p>
+          </div>
+          <div class="why-point">
+            <h4>Compliance-first, always</h4>
+            <p>Security, data privacy, and regulatory alignment are built into how we work — not added at the end.</p>
+          </div>
+          <div class="why-point">
+            <h4>Award-winning track record</h4>
+            <p>Recognised by APAC Insider Digital for innovation and quality in healthcare AI.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+</div>
+
+<!-- CTA -->
+<div class="wrap">
+  <section class="cta-section" id="contact">
+    <div class="cta-box">
+      <h2>Let's talk about what you're building</h2>
+      <p>Tell us about your challenge. We'll tell you honestly whether and how we can help.</p>
+      <div class="cta-btns">
+        <a class="btn white" href="mailto:hello@mieahealth.com">Send us a message →</a>
+        <a class="btn ghost" href="#how-we-help">How we help</a>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="wrap">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <a class="footer-logo" href="#">
+          <span class="logo-miea">MIEA</span>
+          <svg class="logo-icon" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M46.4151 36.7852V36.7816C46.4151 36.7816 46.399 36.769 46.39 36.7618C46.354 36.7311 46.3199 36.6968 46.2821 36.6661L46.2713 36.6787C45.7592 36.3341 45.1465 36.1267 44.4852 36.1267H44.0647V28.4189H44.3288C46.106 28.4062 47.5508 26.9394 47.5418 25.155L47.5113 19.7963C47.5059 18.8401 47.08 17.9849 46.4151 17.3949L46.4187 17.3913C46.4097 17.3841 46.399 17.3786 46.39 17.3714C46.354 17.3408 46.3199 17.3065 46.2821 17.2758L46.2713 17.2884C45.7592 16.9438 45.1465 16.7363 44.4852 16.7363H41.8724H39.371C37.5938 16.7363 36.1401 18.1978 36.1419 19.9822V24.1157L25.1768 36.1898L22.9414 36.1591V47.7803L25.5326 47.8164C27.3098 47.8417 28.7833 46.4019 28.8085 44.6175L28.8444 41.9941L28.8785 39.4826C28.8839 39.0874 28.8139 38.7085 28.6881 38.3549L37.9317 28.1771C38.3252 28.3485 38.76 28.4441 39.2147 28.4405L40.0161 28.4369V36.123H39.3692C37.592 36.123 36.1383 37.5845 36.1401 39.3689L36.1437 44.7275C36.1437 45.7091 36.5893 46.5877 37.2811 47.1831V47.1867C37.2811 47.1867 37.2937 47.1976 37.3027 47.203C37.3225 47.2192 37.3405 47.239 37.3602 47.2553L37.3674 47.2481C37.8939 47.6162 38.53 47.8345 39.2165 47.8309L41.8293 47.8164L44.3306 47.802C46.1078 47.7912 47.5526 46.3225 47.5436 44.5381L47.5131 39.1795C47.5077 38.2232 47.0818 37.368 46.4169 36.778L46.4151 36.7852Z" fill="#BE808E"/><path d="M20.4986 36.1345L11.4671 24.3239L11.3988 19.9341C11.37 18.1497 9.89477 16.7135 8.11757 16.7406L5.61617 16.7803L3.00338 16.8236C2.31694 16.8344 1.68621 17.0672 1.16869 17.4461L1.16149 17.4389C1.14173 17.4551 1.12379 17.4749 1.10582 17.4912C1.09863 17.4966 1.08962 17.502 1.08244 17.5074V17.511C0.404982 18.1209 -0.0191043 19.0104 0.000662333 19.9919L0.112095 25.3505C0.149831 27.1349 1.6341 28.5639 3.40949 28.526L3.74195 28.5188V36.2067L3.2262 36.2157C2.53976 36.2266 1.90903 36.4593 1.39151 36.8382L1.38431 36.831C1.36455 36.8472 1.34661 36.8671 1.32864 36.8833C1.32145 36.8887 1.31245 36.8941 1.30526 36.8996V36.9032C0.627804 37.513 0.203717 38.4025 0.223484 39.384L0.334917 44.7427C0.372653 46.5271 1.85692 47.956 3.63232 47.9181L6.13372 47.8658L8.74651 47.8099C9.40599 47.7955 10.0151 47.5771 10.5201 47.2199L10.5309 47.2325C10.5686 47.2019 10.6009 47.1676 10.6351 47.1351C10.6441 47.1279 10.6531 47.1225 10.6621 47.1152L10.6585 47.1116C11.309 46.5072 11.7187 45.6412 11.7025 44.6867L11.618 39.3281C11.5893 37.5437 10.114 36.1075 8.33679 36.1345L7.78871 36.1436V28.4358L8.52189 28.4195C8.82198 28.4123 9.10946 28.3618 9.38439 28.2788L17.203 38.5035C17.1275 38.7688 17.0826 39.0484 17.079 39.3371L17.0449 41.9605L17.0107 44.4648C16.9856 46.2492 18.4195 47.7287 20.1967 47.7539L22.9425 47.7918V36.1706L20.5004 36.1382L20.4986 36.1345Z" fill="#F1949A"/><path d="M53.7264 27.9372C54.2673 28.3468 54.9376 28.5921 55.6617 28.5921H58.2745H60.7687C62.5459 28.5921 63.9997 27.1325 63.9997 25.3481V19.9895C63.9997 19.1703 63.6906 18.4216 63.1874 17.8496L53.7246 27.9408L53.7264 27.9372Z" fill="#F1949A"/><path d="M60.7672 16.7399H58.1544H55.653C53.8758 16.7399 52.422 18.2014 52.4238 19.9858L52.4274 25.3444C52.4274 26.3999 52.9396 27.3381 53.7248 27.9317L63.1877 17.8405C62.5947 17.1658 61.7303 16.7363 60.769 16.7363L60.7672 16.7399Z" fill="#BE808E"/><path d="M37.2713 11.2009C37.8122 11.6104 38.4825 11.8558 39.2067 11.8558H41.8194H44.3136C46.0908 11.8558 47.5445 10.3962 47.5445 8.61176V3.25314C47.5445 2.434 47.2355 1.68523 46.7323 1.11328L37.2695 11.2045L37.2713 11.2009Z" fill="#BE808E"/><path d="M44.3159 0.00361203H41.7032H39.2018C37.4246 0.00361203 35.9709 1.46506 35.9727 3.24947L35.9762 8.60811C35.9762 9.6636 36.4884 10.6018 37.2737 11.1954L46.7364 1.1042C46.1434 0.429412 45.2791 0 44.3177 0L44.3159 0.00361203Z" fill="#F1949A"/><path d="M18.5233 11.2009C19.0642 11.6104 19.7344 11.8558 20.4586 11.8558H23.0714H25.5656C27.3428 11.8558 28.7965 10.3962 28.7965 8.61176V3.25314C28.7965 2.434 28.4874 1.68523 27.9843 1.11328L18.5215 11.2045L18.5233 11.2009Z" fill="#E29C8F"/><path d="M25.5679 0.00361203H22.9551H20.4537C18.6766 0.00361203 17.2228 1.46506 17.2246 3.24947L17.2282 8.60811C17.2282 9.6636 17.7403 10.6018 18.5256 11.1954L27.9884 1.1042C27.3954 0.429412 26.5311 0 25.5697 0L25.5679 0.00361203Z" fill="#FFB09D"/><path d="M18.5233 27.9372C19.0642 28.3468 19.7344 28.5921 20.4586 28.5921H23.0714H25.5656C27.3428 28.5921 28.7965 27.1325 28.7965 25.3481V19.9895C28.7965 19.1703 28.4874 18.4216 27.9843 17.8496L18.5215 27.9408L18.5233 27.9372Z" fill="#E29C8F"/><path d="M25.5679 16.7399H22.9551H20.4537C18.6766 16.7399 17.2228 18.2014 17.2246 19.9858L17.2282 25.3444C17.2282 26.3999 17.7403 27.3381 18.5256 27.9317L27.9884 17.8405C27.3954 17.1658 26.5311 16.7363 25.5697 16.7363L25.5679 16.7399Z" fill="#FFB09D"/><path d="M18.5233 63.3434C19.0642 63.753 19.7344 63.9984 20.4586 63.9984H23.0714H25.5656C27.3428 63.9984 28.7965 62.5387 28.7965 60.7543V55.3957C28.7965 54.5766 28.4874 53.8278 27.9843 53.2559L18.5215 63.347L18.5233 63.3434Z" fill="#E29C8F"/><path d="M25.5679 52.1462H22.9551H20.4537C18.6766 52.1462 17.2228 53.6076 17.2246 55.392L17.2282 60.7507C17.2282 61.8062 17.7403 62.7444 18.5256 63.338L27.9884 53.2468C27.3954 52.572 26.5311 52.1426 25.5697 52.1426L25.5679 52.1462Z" fill="#FFB09D"/><path d="M53.5038 47.0056C54.0446 47.4151 54.7149 47.6605 55.4391 47.6605H58.0519H60.5461C62.3233 47.6605 63.777 46.2009 63.777 44.4165V39.0578C63.777 38.2387 63.4679 37.4899 62.9648 36.918L53.502 47.0092L53.5038 47.0056Z" fill="#F1949A"/><path d="M60.5445 35.8083H57.9317H55.4303C53.6531 35.8083 52.1994 37.2697 52.2012 39.0541L52.2048 44.4128C52.2048 45.4683 52.7169 46.4065 53.5022 47.0001L62.965 36.9089C62.372 36.2341 61.5076 35.8047 60.5463 35.8047L60.5445 35.8083Z" fill="#BE808E"/><path d="M37.2713 63.3434C37.8122 63.753 38.4825 63.9984 39.2067 63.9984H41.8194H44.3136C46.0908 63.9984 47.5445 62.5387 47.5445 60.7543V55.3957C47.5445 54.5766 47.2355 53.8278 46.7323 53.2559L37.2695 63.347L37.2713 63.3434Z" fill="#BE808E"/><path d="M44.3159 52.1462H41.7032H39.2018C37.4246 52.1462 35.9709 53.6076 35.9727 55.392L35.9762 60.7507C35.9762 61.8062 36.4884 62.7444 37.2737 63.338L46.7364 53.2468C46.1434 52.572 45.2791 52.1426 44.3177 52.1426L44.3159 52.1462Z" fill="#F1949A"/></svg>
+          <span class="logo-health">Health</span>
+        </a>
+        <p>Healthcare AI consultancy. Implementation experience across the full spectrum of healthcare organisations.</p>
+      </div>
+      <div class="footer-links">
+        <h4>What we do</h4>
+        <ul>
+          <li><a href="#how-we-help">How we help</a></li>
+          <li><a href="#awards">Awards</a></li>
+          <li><a href="#why-miea">About us</a></li>
+        </ul>
+      </div>
+      <div class="footer-links">
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="mailto:hello@mieahealth.com">hello@mieahealth.com</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 MIEA Health Pte Ltd. All rights reserved.</span>
+      <span>Privacy Policy · Terms of Use</span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
